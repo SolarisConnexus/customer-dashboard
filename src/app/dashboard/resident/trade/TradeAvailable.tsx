@@ -105,7 +105,6 @@ const normalizeAddress = (addr: string | null) => {
 
     // 2. Connect contract
     const contract = await getContract();
-    contract.connect(account);
 
     // 3. Call acceptTrade on-chain with localId
     const uintAmount = cairo.uint256(strk_price * 10 ** 18); // STRK decimals

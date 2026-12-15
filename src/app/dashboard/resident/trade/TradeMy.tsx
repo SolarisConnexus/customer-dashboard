@@ -90,7 +90,6 @@ const normalizeAddress = (addr: string | null) => {
     }
 
     const contract = await getContract();
-    contract.connect(account);
 
     const uintAmount = cairo.uint256(parseFloat(stcOffered));
     const call = contract.populate('createTrade', { amount: uintAmount });
@@ -138,6 +137,7 @@ const normalizeAddress = (addr: string | null) => {
     setStrkPrice('');
   } catch (err: any) {
     showToast('Unexpected error occurred while creating trade', { type: 'error' });
+    console.log(err);
   } finally {
     setIsLoading(false);
   }
@@ -185,7 +185,6 @@ const handleDeleteTrade = async (tradeId: string, originalTxHash: string) => {
 
 
     const contract = await getContract();
-    contract.connect(account);
     // 3. Call deleteTrade with localId
     const call = contract.populate('deleteTrade', { trade_id: localId });
 
